@@ -66,7 +66,7 @@ void stamboliyski::CompositeShape::append(const Shape &shape)
 }
 void stamboliyski::CompositeShape::add(size_t index, const Shape &shape)
 {
-  if (index < 0 || index > size_)
+  if (index > size_)
   {
     throw std::invalid_argument("invalid index");
   }
@@ -96,7 +96,7 @@ const stamboliyski::Shape &stamboliyski::CompositeShape::last() const
 }
 stamboliyski::Shape &stamboliyski::CompositeShape::at(size_t index)
 {
-  if (index < 0 || index > size_)
+  if (index > size_)
   {
     throw std::invalid_argument("invalid index");
   }
@@ -104,7 +104,7 @@ stamboliyski::Shape &stamboliyski::CompositeShape::at(size_t index)
 }
 const stamboliyski::Shape &stamboliyski::CompositeShape::at(size_t index) const
 {
-  if (index < 0 || index > size_)
+  if (index > size_)
   {
     throw std::invalid_argument("invalid index");
   }
@@ -112,22 +112,16 @@ const stamboliyski::Shape &stamboliyski::CompositeShape::at(size_t index) const
 }
 stamboliyski::Shape &stamboliyski::CompositeShape::get(std::size_t index) noexcept
 {
-  if (index >= 0 && index < size_)
-  {
-    return *shapes_[index];
-  }
+  return *shapes_[index];
 }
 const stamboliyski::Shape &stamboliyski::CompositeShape::get(std::size_t index) const noexcept
 {
-  if (index >= 0 && index < size_)
-  {
-    return *shapes_[index];
-  }
+  return *shapes_[index];
 }
 void stamboliyski::CompositeShape::remove(size_t index)
 {
   size_t cycle_modifier = 0;
-  Shape **temp_shapes = new Shape *[size_ - 1]();
+  Shape **const temp_shapes = new Shape *[size_ - 1]();
   for (size_t i = 0; i < size_ - 1; i++)
   {
     if (index == i)
@@ -159,7 +153,7 @@ void stamboliyski::CompositeShape::clear() noexcept
 {
   if (!empty())
   {
-    size_t temp_size = size_;
+    const size_t temp_size = size_;
     for (size_t i = 0; i < temp_size; i++)
     {
       dropFirst();
@@ -184,7 +178,7 @@ bool stamboliyski::CompositeShape::empty() const noexcept
 
 void stamboliyski::CompositeShape::reserve(size_t extra_size)
 {
-  Shape **temp_shapes = new Shape *[size_ + extra_size]();
+  Shape **const temp_shapes = new Shape *[size_ + extra_size]();
   for (size_t i = 0; i < size_; i++)
   {
     temp_shapes[i] = shapes_[i];
